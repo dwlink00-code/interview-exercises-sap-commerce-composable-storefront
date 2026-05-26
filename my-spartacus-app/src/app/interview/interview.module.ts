@@ -14,7 +14,6 @@ import { InterviewWishlistEventListener } from './interview-wishlist-event-liste
     InterviewCustomConfigureProductComponent,
   ],
   providers: [
-    InterviewWishlistEventListener,
     provideOutlet({
       id: 'ProductSummaryComponent',
       position: OutletPosition.AFTER,

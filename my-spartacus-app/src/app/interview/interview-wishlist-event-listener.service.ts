@@ -1,25 +1,31 @@
 import { inject, Injectable } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { EventService } from '@spartacus/core';
+import { EventService, WindowRef } from '@spartacus/core';
 import { WishlistAddedEvent } from './events/wishlist-added.event';
+
 declare global {
   interface Window {
-    dataLayer: any[];
+    dataLayer?: Record<string, unknown>[];
   }
 }
-@Injectable()
+
+@Injectable({ providedIn: 'root' })
 export class InterviewWishlistEventListener {
   private readonly eventService = inject(EventService);
+  private readonly windowRef = inject(WindowRef);
 
   constructor() {
-    this.eventService
-      .get(WishlistAddedEvent)
-      .pipe(takeUntilDestroyed())
-      .subscribe((event) => {
-        console.log('Wishlist event received:', event);
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'wishlist_added', productCode: event.productCode });
+    this.eventService.get(WishlistAddedEvent).subscribe((event) => {
+      if (!this.windowRef.isBrowser()) {
+        return;
+      }
+
+      const win = this.windowRef.nativeWindow as Window;
+      win.dataLayer = win.dataLayer ?? [];
+      win.dataLayer.push({
+        event: WishlistAddedEvent.type,
+        productCode: event.productCode,
+        productName: event.productName,
       });
-    // Exercise 4: WishlistAddedEvent triggered but not registered in dataLayer
+    });
   }
 }
