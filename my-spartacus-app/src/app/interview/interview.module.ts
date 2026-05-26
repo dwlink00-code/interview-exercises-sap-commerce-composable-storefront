@@ -8,7 +8,11 @@ import { InterviewProductBadgeComponent } from './interview-product-badge/interv
 import { InterviewWishlistEventListener } from './interview-wishlist-event-listener.service';
 
 @NgModule({
-  imports: [InterviewProductBadgeComponent, InterviewCustomAddToCartComponent],
+  imports: [
+    InterviewProductBadgeComponent,
+    InterviewCustomAddToCartComponent,
+    InterviewCustomConfigureProductComponent,
+  ],
   providers: [
     InterviewWishlistEventListener,
     provideOutlet({
@@ -35,8 +39,10 @@ import { InterviewWishlistEventListener } from './interview-wishlist-event-liste
         resources: {
           en: {
             interview: {
-              productSettings: {
-                label: 'CONFIGURACION DE PRODUCTO',
+              interview: {
+                productSettings: {
+                  label: 'CONFIGURACION DE PRODUCTO',
+                },
               },
             },
             product: {
