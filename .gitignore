@@ -3,3 +3,6 @@
 
 # macOS
 .DS_Store
+
+# Dependencies
+my-spartacus-app/node_modules/
